@@ -1,0 +1,244 @@
+/* Colors used in more than one place */
+:root {
+  --green: #14695a;
+  --green-dark: #0f5347;
+  --green-pale: #e3eeeb;
+  --text: #1d2b2a;
+  --text-soft: #566663;
+  --border: #7d908d;
+  --line: #dde7e4;
+  --red: #a3341f;
+  --red-pale: #fbeae6;
+}
+
+/* Count padding and borders as part of an element's width */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 64px 16px;
+  font-family: system-ui, sans-serif;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--green-pale);
+}
+
+.card {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 32px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px rgba(20, 105, 90, 0.12);
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: 1.75rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Buttons and text boxes ---------- */
+button {
+  min-height: 44px; /* big enough to tap easily on a phone */
+  padding: 8px 16px;
+  font: inherit;
+  font-weight: 500;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+button:hover {
+  background: var(--green-pale);
+}
+
+button.primary {
+  color: white;
+  background: var(--green);
+  border-color: var(--green);
+}
+
+button.primary:hover {
+  background: var(--green-dark);
+}
+
+button.quiet {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: var(--green);
+  background: transparent;
+  border-color: transparent;
+}
+
+button.quiet:hover {
+  background: var(--green-pale);
+}
+
+button.danger {
+  color: var(--red);
+}
+
+button.danger:hover {
+  background: var(--red-pale);
+}
+
+.text-input {
+  flex: 1;
+  min-width: 0; /* allow the box to shrink on small phones */
+  min-height: 44px;
+  padding: 8px 14px;
+  font: inherit; /* 16px, so iPhones don't zoom in when you tap it */
+  color: inherit;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+/* A clear outline for whatever the keyboard is currently on */
+input:focus-visible,
+button:focus-visible {
+  outline: 3px solid #3f9c8a;
+  outline-offset: 2px;
+}
+
+/* ---------- Adding a task ---------- */
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Filters ---------- */
+.filters {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  background: var(--green-pale);
+  border-radius: 14px;
+}
+
+.filters button {
+  background: transparent;
+  border-color: transparent;
+}
+
+.filters button:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.filters button[aria-pressed='true'] {
+  color: white;
+  background: var(--green);
+}
+
+/* ---------- The list ---------- */
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.task-label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 8px 8px 0;
+  cursor: pointer;
+}
+
+.task-label input {
+  flex: none; /* never squash the checkbox */
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: inherit;
+}
+
+.task-label span {
+  min-width: 0;
+  overflow-wrap: anywhere; /* lets very long words wrap */
+}
+
+.task.done span {
+  color: var(--text-soft);
+  text-decoration: line-through;
+}
+
+.edit-form {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap; /* the buttons drop below the text box on phones */
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edit-form .text-input {
+  flex: 1 1 200px;
+}
+
+.empty-message {
+  margin: 0;
+  padding: 28px 0;
+  text-align: center;
+  color: var(--text-soft);
+}
+
+.empty-message:empty {
+  padding: 0;
+}
+
+/* ---------- Count and Clear completed ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.footer p {
+  margin: 0;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 480px) {
+  body {
+    padding: 16px 12px;
+  }
+
+  .card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+}
