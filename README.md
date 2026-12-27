@@ -4,6 +4,8 @@ A to-do app built with React and Vite. You can add, edit, finish and delete
 tasks, filter them, and clear the finished ones. Tasks are saved in your
 browser, so they are still there after a refresh.
 
+**Live:** https://todo-react-six-pink.vercel.app
+
 ## Run it
 
 ```
